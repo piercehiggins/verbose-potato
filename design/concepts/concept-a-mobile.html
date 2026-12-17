@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept A — mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink:#0a0a0b; --surface:#141416; --line:#232326; --paper:#edebe6; --paper-dim:#b9b7b1; --muted:#86868c;
+    --deep-house:#b5552f; --house:#9c3a63;
+    --font-display:"Bricolage Grotesque",sans-serif; --font-body:"Newsreader",Georgia,serif; --font-mono:"JetBrains Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--font-body); }
+  .label { padding:1rem 1.25rem 0; font-family:var(--font-mono); font-size:0.68rem; color:var(--muted); }
+  .label strong { color:var(--paper-dim); }
+  .topbar { display:flex; justify-content:space-between; padding:1.25rem 1.25rem 0; font-family:var(--font-mono); font-size:0.68rem; color:var(--paper-dim); }
+  .blurb { display:flex; gap:.7rem; padding:1.25rem 1.25rem 0; }
+  .blurb svg { width:1.3rem; height:1.3rem; flex:none; margin-top:.15rem; }
+  .blurb p { margin:0; font-size:0.92rem; color:var(--paper-dim); }
+  .idx { font-family:var(--font-mono); font-size:0.68rem; color:var(--deep-house); padding:1.5rem 1.25rem 0; }
+  h1 { font-family:var(--font-display); font-weight:700; font-size:2.2rem; line-height:1; margin:.3rem 1.25rem 0; }
+
+  /* mobile: NOT a shrunk 3D scene — a flat, edge-to-edge, full-width stacked
+     feed, matching the real reference's own mobile component exactly
+     (see reference-analysis.md: ResponsiveHomepageMedia swaps entirely
+     below 809.98px, no perspective/carousel code runs at all) */
+  .feed { display:flex; flex-direction:column; gap:1px; background:var(--line); margin-top:1.5rem; }
+  .card { background:var(--surface); height:200px; position:relative; overflow:hidden; }
+  .card .meta { position:absolute; left:1rem; bottom:.8rem; font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; }
+
+  .cta-row { padding:1.5rem 1.25rem 1rem; font-family:var(--font-mono); font-size:0.78rem; color:var(--deep-house); }
+  .pill { margin:0 auto 1.5rem; width:fit-content; display:flex; gap:.5rem; background:rgba(19,19,21,.9); border:1px solid var(--line); border-radius:999px; padding:.4rem .5rem; }
+  .pill a { font-family:var(--font-mono); font-size:0.64rem; color:var(--muted); padding:.35rem .6rem; border-radius:999px; }
+  .pill a.active { background:#d9a44a; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="label"><strong>Concept A — mobile.</strong> A deliberate mobile composition, not the desktop scene shrunk — full-width edge-to-edge stacked cards, no 3D/perspective at all, same as the reference's own mobile treatment.</div>
+<div class="topbar"><span>Curating since 2019</span><span>Rooms</span></div>
+<div class="blurb">
+  <svg viewBox="0 0 44 44" fill="none"><circle cx="24" cy="16" r="9" stroke="#EDEBE6" stroke-width="1.8"/><line x1="13" y1="8" x2="13" y2="36" stroke="#EDEBE6" stroke-width="1.8" stroke-linecap="round"/><line x1="17" y1="24" x2="30" y2="37" stroke="#D9A44A" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <p>An independent selection of electronic music. Deep house and techno — tracks and long-form mixes, curated since 2019.</p>
+</div>
+<div class="idx">01 — Deep House &amp; Techno</div>
+<h1>Deep House &amp; Techno</h1>
+<div class="cta-row">Explore Deep House &amp; Techno →</div>
+<div class="feed" id="feed"></div>
+<div class="pill"><a class="active">Home</a><a>Rooms</a><a>About</a></div>
+<script>
+  var tracks=[['Round Circle','Traumer'],['Look In Your Eyes','Tommy Vicari Jnr'],['Dust','Merv'],['Dualism','Forest Drive West'],['St Martin','DjRUM']];
+  var tex=['repeating-linear-gradient(32deg, rgba(255,255,255,.1) 0 2px, transparent 2px 16px)','repeating-radial-gradient(circle at 30% 30%, rgba(255,255,255,.09) 0 2px, transparent 2px 12px)','linear-gradient(135deg, rgba(255,255,255,.12), transparent 60%)'];
+  var feed=document.getElementById('feed');
+  tracks.forEach(function(t,i){
+    var c=document.createElement('div'); c.className='card';
+    c.style.background='linear-gradient(140deg, color-mix(in srgb, var(--deep-house) '+(35+i*8)+'%, var(--surface)) 0%, var(--surface) 70%)';
+    c.innerHTML='<div style="position:absolute;inset:0;background:'+tex[i%tex.length]+';opacity:.5"></div><div class="meta">'+t[0]+' — '+t[1]+'</div>';
+    feed.appendChild(c);
+  });
+</script>
+</body>
+</html>

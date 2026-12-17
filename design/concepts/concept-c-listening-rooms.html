@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Concept C — Experimental listening rooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink:#0a0a0b; --paper:#edebe6; --paper-dim:#b9b7b1; --muted:#86868c;
+    --deep-house:#b5552f;
+    --font-display:"Bricolage Grotesque",sans-serif; --font-mono:"JetBrains Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--font-display); overflow-x:hidden; }
+  .label-strip { max-width:72rem; margin:0 auto; padding:1.5rem 2.5rem 0; font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); }
+  .label-strip strong { color:var(--paper-dim); }
+
+  .stage { position:relative; height:980px; perspective:1600px; overflow:hidden; }
+  .orbit { position:absolute; top:50%; left:50%; width:1px; height:1px; transform-style:preserve-3d; }
+  .ring-disc {
+    position:absolute; top:0; left:0; width:30rem; height:30rem; border-radius:50%;
+    transform-style:preserve-3d;
+    box-shadow:0 60px 100px -30px rgba(0,0,0,.9);
+  }
+  .ring-disc .face { position:absolute; inset:0; border-radius:50%; }
+  .ring-disc .ring-line { position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(255,255,255,.12); }
+
+  .intro-float { position:absolute; z-index:5; left:3rem; top:3rem; max-width:22rem; }
+  .intro-float .idx { font-family:var(--font-mono); font-size:0.7rem; color:var(--deep-house); letter-spacing:.1em; }
+  .intro-float h1 { font-size:3.4rem; line-height:0.95; margin:.4rem 0; font-weight:700; }
+  .intro-float p { font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:var(--paper-dim); max-width:22rem; }
+  .intro-float .cta { display:inline-block; margin-top:1rem; font-family:var(--font-mono); font-size:0.78rem; color:var(--deep-house); }
+
+  .room-switch {
+    position:absolute; z-index:5; right:3rem; top:3rem; display:flex; flex-direction:column; gap:.6rem;
+    font-family:var(--font-mono); font-size:0.72rem;
+  }
+  .room-switch a { color:var(--muted); text-align:right; }
+  .room-switch a.active { color:var(--paper); }
+
+  .vignette { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 55%, transparent 35%, var(--ink) 85%); pointer-events:none; z-index:2; }
+</style>
+</head>
+<body>
+<div class="label-strip"><strong>Concept C — Experimental listening rooms.</strong> Orbital/radial spatial metaphor instead of a diagonal fan — discs arranged in a receding ring around a centre point, rotating slowly, viewed through a vignette. Bolder departure from the reference's literal composition; keeps its 3D-perspective/physics spirit. Placeholder disc art.</div>
+
+<div class="stage">
+  <div class="intro-float">
+    <div class="idx">01 — Deep House &amp; Techno</div>
+    <h1>Deep House<br>&amp; Techno</h1>
+    <p>An independent selection of electronic music. Tracks and long-form mixes, curated since 2019.</p>
+    <a class="cta" href="#">Explore Deep House &amp; Techno →</a>
+  </div>
+  <div class="room-switch">
+    <a href="#" class="active">01 Deep House &amp; Techno</a>
+    <a href="#">02 House</a>
+  </div>
+  <div class="orbit" id="orbit"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+  var orbit = document.getElementById('orbit');
+  var n = 10;
+  for (var i=0;i<n;i++){
+    var angle = (360/n)*i;
+    var disc = document.createElement('div');
+    disc.className = 'ring-disc';
+    disc.style.transform = 'translate(-50%,-50%) rotateY('+angle+'deg) translateZ(520px) rotateY('+(-angle)+'deg) rotateX(14deg)';
+    var hue = 30 + (i*4);
+    disc.innerHTML = '<div class="face" style="background:radial-gradient(circle at 38% 30%, rgba(255,255,255,.18), transparent 55%), conic-gradient(from '+(i*30)+'deg, color-mix(in srgb, var(--deep-house) '+(45+ (i%3)*10)+'%, black) 0deg, black 60deg, color-mix(in srgb, var(--deep-house) 30%, black) 160deg, black 260deg, color-mix(in srgb, var(--deep-house) 50%, black) 360deg)"></div>'+
+      '<div class="ring-line"></div>';
+    orbit.appendChild(disc);
+  }
+  orbit.style.transform = 'translate(-50%,-50%) rotateX(8deg)';
+</script>
+</body>
+</html>

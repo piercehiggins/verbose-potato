@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Concept B — Editorial record archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink:#0a0a0b; --surface:#141416; --line:#232326; --paper:#edebe6; --paper-dim:#b9b7b1; --muted:#86868c;
+    --deep-house:#b5552f; --house:#9c3a63;
+    --font-display:"Bricolage Grotesque",sans-serif; --font-body:"Newsreader",Georgia,serif; --font-mono:"JetBrains Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--font-body); }
+  .label-strip { max-width:72rem; margin:0 auto; padding:1.5rem 2.5rem 0; font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); }
+  .label-strip strong { color:var(--paper-dim); }
+
+  .masthead { max-width:72rem; margin:0 auto; padding:3rem 2.5rem 2rem; border-bottom:1px solid var(--line); }
+  .masthead .row1 { display:flex; justify-content:space-between; align-items:baseline; font-family:var(--font-mono); font-size:0.72rem; color:var(--muted); margin-bottom:1.5rem; }
+  .masthead h1 { font-family:var(--font-display); font-weight:700; font-size:5rem; line-height:0.95; margin:0 0 1rem; letter-spacing:-0.02em; }
+  .masthead p { color:var(--paper-dim); max-width:34rem; font-size:1.05rem; margin:0; }
+  .masthead .idx { font-family:var(--font-mono); font-size:0.85rem; color:var(--deep-house); margin-bottom:0.5rem; }
+
+  .grid { max-width:72rem; margin:0 auto; padding:2.5rem 2.5rem 4rem; display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--line); }
+  .tile { background:var(--surface); aspect-ratio:3/4; position:relative; overflow:hidden; transition:transform .25s ease; }
+  .tile:hover { transform:translateY(-3px); }
+  .tile .art { position:absolute; inset:0; }
+  .tile .meta { position:absolute; left:0; right:0; bottom:0; padding:0.6rem 0.7rem; background:linear-gradient(to top, rgba(0,0,0,.75), transparent); }
+  .tile .meta .t { font-family:var(--font-display); font-weight:600; font-size:0.72rem; color:var(--paper); }
+  .tile .meta .a { font-family:var(--font-mono); font-size:0.6rem; color:var(--muted); margin-top:0.1rem; }
+  .tile.big { grid-column:span 2; grid-row:span 2; }
+
+  .entry-row { max-width:72rem; margin:0 auto; padding:0 2.5rem 3rem; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:2rem; }
+  .entry-row .cta { font-family:var(--font-mono); font-size:0.85rem; color:var(--deep-house); }
+  .entry-row .stat { font-family:var(--font-mono); font-size:0.72rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="label-strip"><strong>Concept B — Editorial record archive.</strong> Tactile and typographically restrained: a masthead-led catalogue page, not a 3D scene. Motion is limited to a quiet hover-lift on each tile — no continuous animation. Placeholder tile art below.</div>
+
+<div class="masthead">
+  <div class="row1"><span>Rhythm Kitchen</span><span>Curating since 2019</span></div>
+  <div class="idx">01 — Deep House &amp; Techno</div>
+  <h1>Deep House<br>&amp; Techno</h1>
+  <p>An independent selection of electronic music. Tracks and long-form mixes, curated since 2019.</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="entry-row">
+  <span class="cta">Explore Deep House &amp; Techno →</span>
+</div>
+
+<script>
+  var textures = [
+    'repeating-linear-gradient(32deg, rgba(255,255,255,.1) 0 2px, transparent 2px 16px)',
+    'repeating-radial-gradient(circle at 30% 30%, rgba(255,255,255,.09) 0 2px, transparent 2px 12px)',
+    'linear-gradient(135deg, rgba(255,255,255,.12), transparent 60%)',
+    'repeating-linear-gradient(-18deg, rgba(0,0,0,.3) 0 8px, transparent 8px 18px)'
+  ];
+  var tracks = ['Round Circle — Traumer','Look In Your Eyes — Tommy Vicari Jnr','Dust — Merv','Dualism — Forest Drive West','St Martin — DjRUM','Deja Vu — Larry Heard','909 Festival — Ron Trent','Modern Dub Techno Journey — Drift Deeper Live','Foreign Sound Exchange — Reboot.FM Berlin','Lb Honne — Brücke','Paolo Rocco — Mount Royal','Janeret — Echoes'];
+  var grid = document.getElementById('grid');
+  for (var i=0;i<12;i++){
+    var tile = document.createElement('div');
+    tile.className = 'tile' + (i===0?' big':'');
+    var hue = (i%2===0) ? 'var(--deep-house)' : 'var(--deep-house)';
+    tile.innerHTML = '<div class="art" style="background:linear-gradient(140deg, color-mix(in srgb, '+hue+' '+(35+(i%4)*10)+'%, var(--surface)) 0%, var(--surface) 70%)"></div>'+
+      '<div class="art" style="background:'+textures[i%textures.length]+'; opacity:.5;"></div>'+
+      '<div class="meta"><div class="t">'+tracks[i].split(' — ')[0]+'</div><div class="a">'+tracks[i].split(' — ')[1]+'</div></div>';
+    grid.appendChild(tile);
+  }
+</script>
+</body>
+</html>
